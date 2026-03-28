@@ -135,6 +135,21 @@ Same behaviour as the Apple Manager section above, applied to Jamf credentials.
 
 ## Sync & Cache Options section
 
+### Sync Device Types
+
+Found at the top of **Sync Options** in the Setup tab.
+
+Controls which devices are included in the AppleCare coverage fetch and Jamf write-back. The Apple org devices fetch always runs in full.
+
+| Option | Effect |
+|---|---|
+| **Mac + Mobile** | All devices (default) |
+| **Mac Only** | Macs only — iPhone, iPad, Apple TV skipped |
+| **Mobile Only** | iPhone, iPad, Apple TV only — Macs skipped |
+
+Cached data for unselected device types is retained but not refreshed until included again.
+
+
 ### Device Cache (days)
 
 How long the downloaded device list stays valid before the next sync re-fetches it from Apple and Jamf.
