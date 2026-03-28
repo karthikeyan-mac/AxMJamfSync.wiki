@@ -135,7 +135,7 @@ Same behaviour as the Apple Manager section above, applied to Jamf credentials.
 
 ## Sync & Cache Options section
 
-### Sync Device Types
+### Sync Device Types (Added in v1.2)
 
 Found at the top of **Sync Options** in the Setup tab.
 
