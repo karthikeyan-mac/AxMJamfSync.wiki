@@ -1,0 +1,86 @@
+# Environments (v2.0)
+
+Environments are isolated configurations that let you manage multiple ABM/ASM + Jamf Pro tenants from a single app. Each environment is completely independent — credentials, device data, preferences, and logs never mix.
+
+---
+
+## The sidebar
+
+The left sidebar lists all your environments. Each row shows:
+
+- **Status icon** — sync status (never synced, success, error, running)
+- **Name** — the display name you gave it
+- **Scope badge** — ABM or ASM
+
+Click any environment to switch to it. The rest of the app (Setup, Sync, Dashboard, Devices, Export) immediately reflects that environment's data.
+
+> Environment switching is blocked while a sync is running.
+
+---
+
+## Adding an environment
+
+Click **+** in the sidebar header. Enter a name and select the account type (ABM or ASM), then click **Add**. The new environment opens in Setup — enter credentials and test auth before running a sync.
+
+Each environment starts empty. Its device data is populated on the first sync.
+
+---
+
+## Renaming
+
+Right-click an environment row and choose **Rename…**, or hover and click the pencil icon.
+
+Duplicate names are resolved automatically with a numeric suffix (e.g. `Acme Corp (2)`).
+
+---
+
+## Deleting
+
+Hover over an environment row and click the **trash icon**, or right-click → **Delete…**
+
+A confirmation sheet appears listing exactly what will be deleted:
+
+- All cached device data and coverage records
+- All Jamf sync history
+- Credentials stored in Keychain
+- All sync preferences and timestamps
+
+Type the environment name to confirm, then click **Delete Permanently**. This cannot be undone.
+
+> The last remaining environment cannot be deleted — the app requires at least one.
+
+---
+
+## Data isolation
+
+| Data | Storage | Isolation |
+|------|---------|-----------|
+| ABM/ASM credentials | Keychain, key prefix `env.{uuid}.axm.*` | Per environment |
+| Jamf credentials | Keychain, key prefix `env.{uuid}.jamf.*` | Per environment |
+| Device cache | SQLite at `Application Support/AxM Jamf Sync/environments/{uuid}.sqlite` | Per environment |
+| Sync preferences | UserDefaults prefix `env.{uuid}.` | Per environment |
+| Log file | `~/Library/Logs/AxMJamfSync/environments/{uuid}.log` | Per environment |
+
+---
+
+## v1 → v2 migration
+
+On the first launch after upgrading from v1.x, a migration sheet appears briefly while the app:
+
+1. Copies your v1 credentials to the Default environment's Keychain namespace
+2. Moves the existing SQLite database to the environments folder
+3. Copies sync timestamps and preferences
+
+Migration is automatic and transparent — your existing device data, coverage results, and write-back history are all preserved in the **Default** environment. You don't need to re-sync.
+
+After migration completes, the v1 flat Keychain keys are deleted. The Default environment UUID is always `00000000-0000-0000-0000-000000000001`.
+
+---
+
+## Log files
+
+Each environment writes to its own log file. Use **Help → Open Sync Log in Console** to open the active environment's log. The log directory is:
+
+```
+~/Library/Logs/AxMJamfSync/environments/
+```
