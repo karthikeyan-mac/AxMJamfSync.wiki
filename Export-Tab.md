@@ -34,6 +34,8 @@ The column picker on the right controls which fields appear in the exported CSV.
 | Serial Number | Device serial (always uppercase) |
 | Device Source | In Both / AxM Only / Jamf Only |
 | AxM Device Status | ACTIVE or RELEASED |
+| MDM Assignment | Assigned / Unassigned / blank (Jamf-only devices) |
+| MDM Server | MDM server name (e.g. ProdJamf\|Pro) — blank if unassigned or Jamf-only |
 | Coverage Status | In Warranty / Out of Warranty / No Coverage Info / Not Fetched |
 | Coverage End Date | Warranty end date (YYYY-MM-DD) |
 | AppleCare Agreement # | AppleCare contract number |
@@ -44,6 +46,9 @@ The column picker on the right controls which fields appear in the exported CSV.
 | Model | Model string from Jamf |
 | Last Contact | Last Jamf check-in timestamp |
 | Jamf AppleCare ID | AppleCare ID as stored in Jamf (post-write-back) |
+| MDM Server Assignment | Assigned / Unassigned |
+| MDM Server | Name of the MDM Server (Empty for Unassigned) |
+| MDM Server Type | MDM or Apple Configurator |
 
 **Available but off by default:**
 
@@ -51,6 +56,7 @@ The column picker on the right controls which fields appear in the exported CSV.
 |--------|-------|
 | Jamf Update Pushed At | Timestamp of last successful write-back |
 | Jamf Update Note | Error message for failed write-backs |
+| MDM Server Type | MDM or Apple Configurator — off by default |
 | Model Identifier | e.g. MacBookPro18,3 |
 | MAC Address | Wi-Fi MAC address from Jamf |
 | Report Date | Jamf inventory report date |
@@ -58,6 +64,7 @@ The column picker on the right controls which fields appear in the exported CSV.
 | Jamf Warranty Date | Warranty date as stored in Jamf (post-sync matches Coverage End Date) |
 | Jamf Vendor | Vendor as stored in Jamf |
 | Jamf ID | Internal Jamf device integer ID |
+| MDM Server Type | MDM or Apple Configurator |
 
 Column selections are saved automatically and persist across app restarts.
 

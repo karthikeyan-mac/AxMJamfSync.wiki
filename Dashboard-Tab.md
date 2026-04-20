@@ -54,6 +54,21 @@ Shows the outcome of Step 4 write-backs across all devices in the database:
 
 ---
 
+## MDM Assignment
+
+Shown when MDM assignment data exists (requires at least one sync with a live orgDevices fetch).
+
+The left side shows two stat tiles as a proportion of all AxM devices:
+
+| Tile | What it counts |
+|------|---------------|
+| **Assigned** | AxM devices enrolled in a Device Management Service |
+| **Unassigned** | AxM devices not assigned to any MDM server |
+
+The right side lists each MDM server by name with its device count, sorted largest first. Jamf-only devices are excluded — Apple has no MDM assignment information for them.
+
+---
+
 ## Coverage tiles
 
 The full-width coverage row shows the warranty status across all devices that have been checked:

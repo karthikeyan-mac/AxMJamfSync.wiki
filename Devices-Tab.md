@@ -11,6 +11,7 @@ Type any text in the search bar to filter the table in real time. The search mat
 - Serial number
 - Jamf device name
 - Model name (Jamf model or AxM model string)
+- MDM Server
 
 Search is case-insensitive and matches anywhere in the field (not just from the start).
 
@@ -57,6 +58,26 @@ The row of filter chips below the search bar narrows the table by dimension. Mul
 
 Device type is derived from the ABM `productFamily` field when available (most reliable), with Jamf `deviceType` as a fallback.
 
+<<<<<<< HEAD
+### MDM Servers Filter
+| Chip | Shows |
+|------|-------|
+| **Unassigned** | Unassingned |
+| **Server Names** | MSM Server Names |
+=======
+### MDM Server filter
+
+| Option | Shows |
+|--------|-------|
+| **All MDM Servers** | All devices (no filter) |
+| **Unassigned** | AxM devices not assigned to any MDM server |
+| *(server name)* | Devices assigned to that specific MDM server |
+
+The MDM Server dropdown is populated after the first sync that includes a live orgDevices fetch. The Unassigned option is always available once any AxM data exists. Jamf-only devices are excluded from all MDM filters.
+
+> MDM assignment data refreshes with the device cache. If Device Cache (days) is set to a long interval, MDM assignments may be stale until the next full device fetch or Force Refresh Devices.
+>>>>>>> 8a09dc5 (Update|)
+
 ### Clearing filters
 
 Click any active chip again to deselect it. All filters are independent — clearing one does not affect the others.
@@ -78,6 +99,7 @@ The filter row scrolls horizontally if the window is too narrow to show all chip
 | **Coverage End** | Apple API | Warranty end date (YYYY-MM-DD) |
 | **Agreement #** | Apple API | AppleCare contract number (null for Limited Warranty) |
 | **Jamf Update** | Sync result | Synced / Failed / Pending / Skipped badge |
+| **MDM Assignment** | Apple API | MDM Server / Type / Server ID / Unassigned |
 
 ---
 
@@ -87,6 +109,7 @@ Click any row to open a detail panel on the right showing all fields for that de
 
 - **Apple Manager** — all fields from ABM/ASM including device class, purchase source, fetched timestamp
 - **AppleCare Coverage** — status, end date, agreement number, coverage fetched timestamp, raw JSON toggle
+- **MDM Assignment** — MDM server name, server type (MDM or Apple Configurator), and server ID. Unassigned devices show an explanatory message. Only shown for AxM devices
 - **Jamf Pro** — all Jamf fields including OS version, FileVault status, MAC address, last contact, last enrolled, existing warranty fields
 - **Jamf Update** — write-back status, push timestamp, any error note
 
@@ -99,6 +122,16 @@ Click any row to open a detail panel on the right showing all fields for that de
 | 🟢 Green | In Both |
 | 🔵 Blue | AxM Only |
 | 🟠 Orange | Jamf Only |
+
+## MDM assignment badges
+
+Shown on the right side of each device row for AxM devices:
+
+| Badge | Meaning |
+|-------|---------|
+| **Server name** (purple) | Device is assigned to this MDM server |
+| **Unassigned** (grey) | Device is in AxM but not assigned to any MDM server |
+| *(none)* | Jamf-only device — Apple has no MDM assignment data |
 
 ---
 

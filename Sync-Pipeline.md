@@ -18,6 +18,26 @@ Downloads the complete device list from your ABM or ASM organisation via `/v1/or
 
 ---
 
+## Step 1b — Fetch MDM Server Assignments
+
+Fetches all MDM servers registered in the organisation and maps device serial numbers to their assigned server.
+
+**Endpoints:**
+```
+GET {baseURL}/v1/mdmServers
+GET {baseURL}/v1/mdmServers/{id}/relationships/devices
+```
+
+**Captured per device:** MDM server UUID, server name, server type (MDM or APPLE_CONFIGURATOR).
+
+**Concurrency:** all server device lists are fetched in parallel using a task group.
+
+**Gate:** only runs when Step 1 fetched live data (`rawABM` non-empty). If the device cache is fresh, Step 1b is skipped and existing MDM assignment data in CoreData is preserved unchanged. Force Refresh Devices triggers both Step 1 and Step 1b together.
+
+**Result:** each device in the merged database is stamped with its MDM server name (or left as Unassigned if it does not appear in any server's device list).
+
+---
+
 ## Step 2 — Fetch Jamf Devices
 
 Downloads all computers and mobile devices from Jamf Pro.

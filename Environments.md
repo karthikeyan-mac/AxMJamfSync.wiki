@@ -20,7 +20,9 @@ Click any environment to switch to it. The rest of the app (Setup, Sync, Dashboa
 
 ## Adding an environment
 
-Click **+** in the sidebar header. Enter a name and select the account type (ABM or ASM), then click **Add**. The new environment opens in Setup — enter credentials and test auth before running a sync.
+Click **+** in the sidebar header. Enter a name and click **Add Environment**. The new environment opens in Setup — enter credentials and tap the ABM or ASM button to set the account type, then test auth before running a sync.
+
+The account type (ABM or ASM) is set automatically from your credentials — you do not need to choose it upfront. The sidebar label updates as soon as you tap the scope button in Setup.
 
 Each environment starts empty. Its device data is populated on the first sync.
 
@@ -55,7 +57,7 @@ Type the environment name to confirm, then click **Delete Permanently**. This ca
 
 | Data | Storage | Isolation |
 |------|---------|-----------|
-| ABM/ASM credentials | Keychain, key prefix `env.{uuid}.axm.*` | Per environment |
+| ABM/ASM credentials | Keychain, key prefix `env.{uuid}.axm.{scope}.*` | Per environment · scope-namespaced (ABM and ASM credentials coexist independently) |
 | Jamf credentials | Keychain, key prefix `env.{uuid}.jamf.*` | Per environment |
 | Device cache | SQLite at `Application Support/AxM Jamf Sync/environments/{uuid}.sqlite` | Per environment |
 | Sync preferences | UserDefaults prefix `env.{uuid}.` | Per environment |

@@ -10,7 +10,11 @@ The Setup tab configures everything the app needs before running a sync. All sec
 
 Choose **Apple Business Manager (ABM)** or **Apple School Manager (ASM)**.
 
+The account type is set automatically when you save credentials — you do not need to choose it when creating a new environment. The sidebar label and section heading update immediately when you tap either button.
+
 The account type is locked while credentials are saved in Keychain or device data is cached. To switch, clear credentials using the **Clear** button and delete the cache in Cache Settings first.
+
+> If the displayed account type does not match your credentials after upgrading from v2.0, it is corrected automatically on next launch. The app reads the account type from the Keychain scope key, the clientId prefix (`SCHOOLAPI`/`BUSINESSAPI`), or the scope of data already in cache — whichever is available.
 
 ---
 

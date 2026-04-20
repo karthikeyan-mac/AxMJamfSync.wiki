@@ -76,11 +76,19 @@ Apple's API returned no record — common causes: device purchased from a resell
 
 ---
 
-## Multi-environment issues (v2.0)
+## Multi-environment issues (v2.0+)
 
 ### Wrong data showing after switching environments
 
 The view is re-keyed on every environment switch — all data should update immediately. If you see stale data, switch away and back to force a refresh.
+
+### Environment shows wrong account type (ABM instead of ASM)
+
+**Symptom:** the sidebar shows ABM but credentials are for ASM, or the Setup tab shows the wrong account type locked.
+
+**Resolution — automatic:** close and reopen the app. v2.1 auto-corrects scope mismatches on launch using the Keychain scope key, clientId prefix (`SCHOOLAPI`/`BUSINESSAPI`), or the scope of synced data — whichever is available.
+
+**Resolution — manual:** go to Setup for the affected environment, tap the correct account type button. The sidebar updates immediately.
 
 ### Migration sheet keeps appearing
 
@@ -93,6 +101,24 @@ Each environment has its own isolated Keychain namespace. After switching, re-en
 ### Can't delete an environment
 
 The last remaining environment cannot be deleted — at least one must always exist.
+
+---
+
+## MDM assignment issues (v2.1+)
+
+### All devices show Unassigned
+
+- **Most likely:** the current sync ran from device cache — MDM data only refreshes when orgDevices runs a live fetch. Check the Sync tab log for `Step 1b — Skipped`. Run a sync with Force Refresh Devices enabled, or wait for Device Cache (days) to expire.
+- The Apple API key may not have access to `/v1/mdmServers` — check the log for a Step 1b HTTP error.
+- The organisation has no MDM servers configured in ABM/ASM (expected for new orgs).
+
+### MDM server not updated after reassigning a device
+
+MDM assignment data refreshes with the device cache. Go to Setup and enable Force Refresh Devices, then run a sync, or wait for the Device Cache (days) setting to expire.
+
+### MDM Server filter not visible in Devices tab
+
+The filter appears only after the first sync that includes a live orgDevices fetch. If no sync has run yet or the cache is very fresh, run a sync with Force Refresh Devices to populate the data.
 
 ---
 
