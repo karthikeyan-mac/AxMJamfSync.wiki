@@ -28,6 +28,18 @@ The app runs a four-step sync: downloads device records from both platforms, mat
 
 Everything runs on your Mac. No cloud relay, no third-party server.
 
+## What's new in v2.2
+
+**Serial Sync Queue** — all syncs now run through a single serial queue, preventing parallel Apple API calls across environments.
+
+- **Sync All** button in the sidebar header — select environments from a checklist and add them to the queue in one step
+- **Run Sync** on any environment enqueues rather than triggering immediately — if another sync is running it waits its turn automatically
+- While an environment is waiting, its Run Sync button shows **In Queue**
+- A progress banner in the header shows which environment is syncing and how many remain
+- **Stop & Save** stops the current sync and saves progress; the queue advances to the next environment
+- **Cancel All** clears the entire queue — both actions show a confirmation dialog
+- Browse Dashboard, Devices, and Export freely on any environment while the queue runs
+
 ## What's new in v2.1
 
 **MDM Server Visibility** — devices now show which MDM server they're assigned to in the device list, detail panel, and dashboard. Devices in AxM but not enrolled in any MDM server are marked Unassigned. Filter, export, and browse by MDM server assignment.

@@ -8,13 +8,29 @@ Environments are isolated configurations that let you manage multiple ABM/ASM + 
 
 The left sidebar lists all your environments. Each row shows:
 
-- **Status icon** — sync status (never synced, success, error, running)
+- **Status icon** — sync status (never synced, success, error, running, queued)
 - **Name** — the display name you gave it
 - **Scope badge** — ABM or ASM
 
 Click any environment to switch to it. The rest of the app (Setup, Sync, Dashboard, Devices, Export) immediately reflects that environment's data.
 
-> Environment switching is blocked while a sync is running.
+> Environment switching is always allowed — even while a sync is running. Browsing another environment's Dashboard or Devices does not interrupt an in-progress sync.
+
+---
+
+## Sync All — running multiple environments
+
+Click **Sync All** in the sidebar header (visible when two or more environments exist) to open the sync queue popover.
+
+The popover lists all environments with checkboxes. Select the ones you want to sync, then click **Add to Queue**. Environments are queued in sidebar order and run one at a time — no parallel Apple API calls.
+
+While the queue is running:
+- A progress banner appears at the top of the app showing which environment is syncing and how many remain
+- Each environment's row shows a spinner (currently syncing) or a clock icon (waiting in queue)
+- **Stop & Save** in the banner stops the current environment's sync and saves all progress; the queue advances automatically
+- **Cancel All** stops the current sync and clears the entire remaining queue
+
+You can freely browse any environment's Dashboard, Devices, Export, or Sync tab while the queue runs.
 
 ---
 

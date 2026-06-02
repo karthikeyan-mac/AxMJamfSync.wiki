@@ -12,9 +12,26 @@ The **Run Sync** button is only enabled once both Apple Manager and Jamf Pro aut
 
 ## Running a sync
 
-Click **Run Sync** to start the pipeline. The button changes to **Stop Sync** (red) while the sync is in progress.
+Click **Run Sync** to add this environment to the sync queue. If no other sync is running, it starts immediately. If another environment is already syncing, the button changes to **In Queue** and this environment waits its turn.
 
-The progress panel shows:
+Once the sync is active, the button changes to **Stop Sync** (red) and the progress panel appears.
+
+### Running multiple environments
+
+Click **Sync All** in the sidebar header to open the queue popover. Select environments, click **Add to Queue** — they run one at a time in the order shown. See [Environments](Environments) for full details.
+
+### Queue progress banner
+
+While any sync is queued or running, a banner appears at the top of the app showing:
+
+- Which environment is currently syncing and its position in the queue (e.g. *Syncing 2 of 4 — Acme Corp*)
+- How many environments are still waiting
+- **Stop & Save** — stops the current environment's sync, saves all progress, and advances the queue
+- **Cancel All** — stops the current sync and clears the entire queue
+
+Both banner buttons show a confirmation dialog before acting.
+
+The progress panel in the Sync tab shows:
 
 - The current step name (e.g. *Fetching Apple Coverage [894/1348] FLXDF4772F*)
 - A progress bar with the current count and total
@@ -35,12 +52,19 @@ Click **Stop Sync** at any time. A confirmation dialog asks:
 > **Stop Sync?**  
 > Any coverage data already fetched this run will be saved. The next sync will resume from where this one stopped.
 
-Click **Stop** to confirm, or **Continue Syncing** to keep going.
+Click **Stop & Save Progress** to confirm, or **Keep Running** to continue.
 
 After stopping:
 - Coverage fetched so far in Step 3 is saved to the local database
 - Completed Jamf write-backs in Step 4 are retained
 - The last-run summary updates immediately with partial counts
+- If stopped from the queue banner, the queue advances to the next environment automatically
+
+---
+
+## Switching environments mid-sync
+
+You can switch to any environment at any time — even while a sync is running on another. The sync continues uninterrupted in the background. When you switch back to the syncing environment its Run Sync button correctly shows **Stop Sync** and the log window shows live output.
 
 ---
 
