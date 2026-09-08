@@ -8,6 +8,7 @@ Welcome to the AxM Jamf Sync wiki.
 - [Environments (v2.0)](Environments)
 - [Setup Tab — Credentials & Settings](Setup-Tab)
 - [Sync Tab — Running & Monitoring](Sync-Tab)
+- [Scheduling (v2.3)](Scheduling)
 - [Dashboard Tab](Dashboard-Tab)
 - [Devices Tab](Devices-Tab)
 - [Export Tab](Export-Tab)
@@ -27,6 +28,23 @@ AxM Jamf Sync bridges two Apple enterprise systems that don't talk to each other
 The app runs a four-step sync: downloads device records from both platforms, matches them by serial number, fetches AppleCare coverage from Apple's API, and writes the warranty data back to Jamf Pro automatically.
 
 Everything runs on your Mac. No cloud relay, no third-party server.
+
+## What's new in v2.3
+
+**Automatic Sync Scheduling** — turn on **Automatically Sync** in Settings (⌘,) → Schedule and AxM Jamf Sync runs syncs for you, on a schedule you set.
+
+- A friendly schedule builder — Repeat Every Minute(s), Hour(s), Day(s), Week(s), or Month(s) — no cron knowledge needed
+- Day(s) and Week(s) support multiple times a day (e.g. 8:00 AM, 2:00 PM, 8:00 PM)
+- An Advanced section for typing a raw cron expression directly, for anyone who wants full control
+- A live, green-highlighted summary always shows exactly what's scheduled in plain English
+- A **Next Sync** badge in the header bar shows a live countdown, and doubles as a shortcut into Settings
+- The menu bar icon now shows the app's own icon, with Sync All Now, Next Sync, and Last Sync visible at a glance
+- Turning on scheduling offers to enable **Launch at Login** so runs continue after you quit
+- A new **Show in Dock** toggle (General tab) lets the app run menu bar–only if you prefer
+- Quitting while a schedule is active now warns you first
+- New notifications: **Scheduled Sync Starting** when a run begins, and **Scheduled Sync Complete** once every environment in that run has finished
+
+See the [Scheduling](Scheduling) page for full details.
 
 ## What's new in v2.2
 

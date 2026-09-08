@@ -122,6 +122,34 @@ The filter appears only after the first sync that includes a live orgDevices fet
 
 ---
 
+## Scheduling issues (v2.3+)
+
+### Scheduled sync didn't run
+
+- The app only fires scheduled syncs while it's running — if it was force-quit (not just the window closed) at the scheduled time, that run is skipped rather than caught up later. Check that **Launch at Login** is enabled (Settings → General) so the app reopens automatically
+- Confirm **Automatically Sync** is still on — Settings → Schedule
+- Check the **Next Sync** badge in the header bar (or the menu bar dropdown) to see what the app currently believes the schedule is
+
+### Next Sync badge shows "Schedule" in gray instead of a countdown
+
+This means **Automatically Sync** is off. Click the badge to open Settings → Schedule and turn it on.
+
+### Multiple daily times aren't syncing at the times I expected
+
+Day(s) and Week(s) hour selections all share one minute value — you can't mix, say, 8:00 and 14:30 in the same schedule using the friendly controls. If you need mismatched minutes across times, use **Advanced (Raw Cron Expression)** and write the expression directly. See [Scheduling](Scheduling) for details.
+
+### Menu bar icon is missing
+
+- Confirm the app is actually running — check Activity Monitor
+- If **Show in Dock** is off (Settings → General), the Dock icon is intentionally hidden, but the menu bar icon should still be present. If it isn't, the app has likely quit or crashed — check Console for a crash report and relaunch
+- The menu bar icon shares the app's icon — if it looks wrong or missing entirely after an update, quit and relaunch the app once
+
+### Notifications aren't appearing
+
+Check **System Settings → Notifications → AxM Jamf Sync** and confirm notifications are allowed. macOS only asks once, the first time a notification is sent — if you denied it then, you'll need to re-enable it manually.
+
+---
+
 ## Performance
 
 ### Step 3 is slow

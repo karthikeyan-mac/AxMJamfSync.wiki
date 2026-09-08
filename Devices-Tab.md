@@ -58,13 +58,6 @@ The row of filter chips below the search bar narrows the table by dimension. Mul
 
 Device type is derived from the ABM `productFamily` field when available (most reliable), with Jamf `deviceType` as a fallback.
 
-<<<<<<< HEAD
-### MDM Servers Filter
-| Chip | Shows |
-|------|-------|
-| **Unassigned** | Unassingned |
-| **Server Names** | MSM Server Names |
-=======
 ### MDM Server filter
 
 | Option | Shows |
@@ -76,7 +69,6 @@ Device type is derived from the ABM `productFamily` field when available (most r
 The MDM Server dropdown is populated after the first sync that includes a live orgDevices fetch. The Unassigned option is always available once any AxM data exists. Jamf-only devices are excluded from all MDM filters.
 
 > MDM assignment data refreshes with the device cache. If Device Cache (days) is set to a long interval, MDM assignments may be stale until the next full device fetch or Force Refresh Devices.
->>>>>>> 8a09dc5 (Update|)
 
 ### Clearing filters
 

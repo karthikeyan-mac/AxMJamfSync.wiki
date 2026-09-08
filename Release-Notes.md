@@ -2,6 +2,39 @@
 
 ---
 
+## v2.3
+**July 2026**
+
+### What's New
+
+**Automatic Sync Scheduling**
+- New **Schedule** tab in Settings (⌘,) — turn on **Automatically Sync** and the app runs syncs for you, unattended
+- A friendly schedule builder: **Repeat Every** Minute(s), Hour(s), Day(s), Week(s), or Month(s), each with plain controls — no cron knowledge required
+- **Day(s)** and **Week(s)** support multiple times a day (e.g. 8:00 AM, 2:00 PM, 8:00 PM) by selecting several hours that share one minute
+- An **Advanced (Raw Cron Expression)** field for anyone who wants to write a standard 5-field cron expression directly — the friendly controls and the raw field always stay in sync with each other
+- A live, green-highlighted summary line always shows the active schedule in plain English (e.g. *"Mon, Wed, Fri at 9:00 AM"*)
+
+**Always-Visible Schedule Status**
+- A **Next Sync** badge now sits in the main window's header bar — green with a live countdown when a schedule is active, a neutral gray "Schedule" pill when it isn't. Click it anytime to jump straight to Settings
+- The menu bar icon now shows AxM Jamf Sync's own icon rather than a generic symbol, and the dropdown shows both **Next Sync** and **Last Sync** alongside **Sync All Now**, **Settings…**, and **Quit**
+
+**Launch at Login & Menu Bar–Only Mode**
+- Turning on **Automatically Sync** now offers to enable **Launch at Login**, so scheduled runs keep happening even after you quit the app
+- A new **Show in Dock** toggle (Settings → General) lets AxM Jamf Sync run menu bar–only, with no Dock icon or Cmd-Tab entry, if you'd rather keep it out of the way
+- Quitting (Cmd-Q or the Quit menu item — not just closing the window) while a schedule is active now shows a confirmation dialog first, since quitting pauses scheduled syncs until the app reopens
+
+**Scheduling Notifications**
+- A **Scheduled Sync Starting** notification fires when a scheduled run begins, listing the environments queued
+- A **Scheduled Sync Complete** summary notification fires once every environment in that run has finished, on top of the existing per-environment completion notifications
+
+### Improvements
+- Settings window is now resizable — previously fixed-size with only internal scrolling, which cramped the Schedule tab's controls
+
+### Upgrade Notes
+No migration required. Scheduling defaults to off. If you had experimented with an earlier development build's Interval or Specific Times options, those have been replaced by the unified cron-based model above — reconfigure your schedule once in Settings → Schedule.
+
+---
+
 ## v2.2
 **May 2026**
 

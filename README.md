@@ -41,6 +41,19 @@ The result: every device record in Jamf Pro shows accurate, up-to-date warranty 
 
 ---
 
+## What's new in v2.3 — Automatic Scheduling
+
+v2.3 lets AxM Jamf Sync run itself on a schedule you set, in **Settings (⌘,) → Schedule**.
+
+- Friendly schedule builder — Repeat Every Minute(s), Hour(s), Day(s), Week(s), or Month(s), no cron knowledge required, with an Advanced raw-cron field for full control
+- Day(s)/Week(s) support multiple times a day (e.g. 8:00 AM, 2:00 PM, 8:00 PM)
+- A **Next Sync** badge in the header bar and a matching entry in the menu bar dropdown, so the schedule is always visible
+- Optional **Launch at Login** (prompted automatically when you turn scheduling on) and a **Show in Dock** toggle for running menu bar–only
+- Scheduled runs send their own notifications — starting, per-environment, and a completion summary
+- Scheduled syncs go through the same serial queue as **Sync All** — one environment at a time, exactly like a manual multi-environment sync
+
+---
+
 ## What's new in v2.2 — Sync Queue
 
 v2.2 introduces a **serial sync queue** so multiple environments can be synced unattended without risk of parallel Apple API calls.
@@ -154,6 +167,10 @@ Click **Sync All** in the sidebar header, select the environments you want, and 
 
 Click **+** in the sidebar, give it a name, and configure separate credentials in Setup. Each environment is fully isolated.
 
+### 7 — Automate it (optional)
+
+Open **Settings (⌘,) → Schedule**, turn on **Automatically Sync**, and pick how often — e.g. daily at 9:00 AM. Enable **Launch at Login** when prompted so scheduled runs keep happening after you quit. See the [Scheduling wiki page](https://github.com/karthikeyan-mac/AxMJamfSync/wiki/Scheduling) for the full picture.
+
 ---
 
 ## Documentation
@@ -194,6 +211,7 @@ Full guides: [Project Wiki](https://github.com/karthikeyan-mac/AxMJamfSync/wiki)
 - **Purchasing fields** — PO Number, PO Date, and Vendor (formatted as `"purchaseSourceType (purchaseSourceId)"`) are written to Jamf alongside warranty data
 - **External change detection** — if warranty date, vendor, PO number, or PO date are edited in Jamf after a sync, the next run re-queues those devices automatically
 - **Serial sync queue** — all syncs run serially; clicking Run Sync while another environment is syncing adds it to the queue rather than running in parallel
+- **Automatic scheduling** — turn on Automatically Sync in Settings (⌘,) → Schedule to run syncs unattended, on a schedule you set. See the [Scheduling wiki page](https://github.com/karthikeyan-mac/AxMJamfSync/wiki/Scheduling) for details
 
 ---
 

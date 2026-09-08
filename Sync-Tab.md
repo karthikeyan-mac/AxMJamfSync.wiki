@@ -148,3 +148,5 @@ When a sync completes, AxM Jamf Sync sends a macOS notification:
 The Dock icon also bounces once on completion (informational) or bounces continuously on error (critical) until you focus the app.
 
 macOS may ask for notification permission the first time — allow it to receive these alerts when the app is in the background.
+
+> A scheduled run (see [Scheduling](Scheduling)) additionally sends a **Scheduled Sync Starting** notification when it begins and a **Scheduled Sync Complete** summary once every environment in that run has finished — the per-environment Sync complete/failed notifications above still fire individually as each one finishes.
