@@ -29,6 +29,18 @@ The app runs a four-step sync: downloads device records from both platforms, mat
 
 Everything runs on your Mac. No cloud relay, no third-party server.
 
+## What's new in v2.4
+
+**Dashboard Focus Modes** — the Dashboard is now three views (Default / Apple / Jamf Pro), each with its own facet filters, drill-downs, and new chart types.
+
+**Setup, Sync, Devices, Export, Sidebar polish** — credentials auto-save (no more "Save to Keychain" checkbox), a redesigned Last Run Summary and a friendlier log pane, wider device search plus multi-select and "Open in Jamf Pro", three new export presets with reorderable columns, and inline environment rename.
+
+**Data integrity & security** — cached tokens are now identity-scoped, Jamf write-back re-validates its device mapping after a connection change, sync runs report one of four honest outcomes instead of always looking like success, and environment deletion no longer races a live writer.
+
+**New: Help → Export Diagnostics…** — a redacted zip of app/environment metadata, settings, and logs for bug reports.
+
+See the [Release Notes](Release-Notes) for the full list.
+
 ## What's new in v2.3
 
 **Automatic Sync Scheduling** — turn on **Automatically Sync** in Settings (⌘,) → Schedule and AxM Jamf Sync runs syncs for you, on a schedule you set.

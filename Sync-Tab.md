@@ -84,26 +84,28 @@ Fills as items complete. Blue during normal operation, green when the step compl
 
 ### Time remaining
 
-Shown bottom-right below the bar once enough data has been processed to estimate the rate. Updates every chunk.
+Two ETAs, both shown once enough data has been processed to estimate the rate:
+- **Step ETA** ("~2m 30s remaining") — above the progress bar, for the current step only
+- **Total ETA** ("~2h 15m total") — bottom-right below the bar, for the whole run (v2.4 — this was computed in earlier versions too, but never actually displayed)
 
 ---
 
 ## Last run summary
 
-After each sync (or after a stop), the summary card shows:
+After each sync (or after a stop), the summary card shows six tiles (redesigned in v2.4 — see below for what changed):
 
-| Field | What it means |
-|-------|--------------|
-| **Completed** | Date and time the sync finished |
+| Tile | What it means |
+|------|--------------|
+| **Apple Devices** | Number of devices downloaded from ABM/ASM this run — subtitle shows "fetched", how many came from cache, or "cache fresh" |
+| **Jamf Devices** | Number of devices downloaded from Jamf this run — same subtitle logic |
+| **Coverage Checked** | Number of devices sent to Apple's coverage API this run — subtitle shows the active/inactive split |
+| **Jamf Updated** | Devices successfully written back to Jamf — subtitle shows the Mac/Mobile split when both are non-zero |
+| **Jamf Failed** | Devices whose write-back PATCH failed — same Mac/Mobile subtitle |
 | **Duration** | Wall-clock time from start to finish |
-| **AxM devices** | Number of devices downloaded from ABM/ASM |
-| **Jamf devices** | Number of devices downloaded from Jamf |
-| **From cache** | 1 = device lists were served from cache (Steps 1 & 2 skipped) |
-| **Coverage fetched** | Number of devices sent to Apple's coverage API this run |
-| **Active / Inactive / No Info** | Coverage breakdown across all devices |
-| **WB Synced / Failed** | Jamf write-back results |
 
-The summary persists across app restarts so you can always see when the last sync ran and what it did.
+The completion timestamp is shown top-right of the card. The summary persists across app restarts (correctly per-environment as of v2.4 — see [Release Notes](Release-Notes)) so you can always see when the last sync ran and what it did.
+
+> **Changed in v2.4:** the previous tile set included an "Active" tile that silently displayed whichever of three unrelated counters happened to be non-zero, and a "Released" tile that actually read live device totals rather than anything specific to the finished run. Both are gone; Duration is now its own tile instead of a small text line in the footer.
 
 ---
 
@@ -111,9 +113,12 @@ The summary persists across app restarts so you can always see when the last syn
 
 The log panel below the progress bar shows every `INFO`, `WARN`, and `ERROR` event from the current session in real time. Debug messages are written to the log file but not shown in the UI.
 
+**As of v2.4**, the summary card above and the log pane below sit in a resizable split view — drag the divider to give the log more room during a long run. The log also only auto-scrolls to new lines while you're already scrolled to the bottom; if you've scrolled up to read something, new lines keep arriving without yanking your view back down, and a **Jump to Latest** pill appears so you can return with one click.
+
 **Log toolbar buttons:**
 - **Copy All** — copies the entire session log to the clipboard
 - **Open in Console** — opens `~/Library/Logs/AxMJamfSync/sync.log` in macOS Console.app
+- **Clear** (v2.4) — clears what's displayed in this panel only; the log file on disk and its rotation history are untouched
 
 ### Log levels
 
@@ -123,6 +128,8 @@ The log panel below the progress bar shows every `INFO`, `WARN`, and `ERROR` eve
 | ⚠ | WARN | Yes |
 | ✗ | ERROR | Yes |
 | · | DEBUG | File only |
+
+The level filter (All / Info / Warn+ / Error) gained **Warn+** in v2.4 — shows warnings and errors together, which is usually what you actually want when triaging a run.
 
 ### Log file
 
@@ -145,8 +152,10 @@ When a sync completes, AxM Jamf Sync sends a macOS notification:
 - **Sync complete ✓** — shows the device count, coverage fetched, and write-backs synced
 - **Sync failed ✗** — shows the error message
 
-The Dock icon also bounces once on completion (informational) or bounces continuously on error (critical) until you focus the app.
+The Dock icon also bounces once on completion or on error (both informational as of v2.4 — a sync failure never risks your existing data, so a continuous critical bounce was overstating the urgency; pre-v2.4 builds bounced continuously on error until you focused the app).
 
 macOS may ask for notification permission the first time — allow it to receive these alerts when the app is in the background.
+
+> **v2.4:** the Sync tab icon also shows a small red dot whenever the last run didn't end in success and you haven't opened the tab since — a quieter, always-visible complement to the notification. It clears the moment you view the Sync tab.
 
 > A scheduled run (see [Scheduling](Scheduling)) additionally sends a **Scheduled Sync Starting** notification when it begins and a **Scheduled Sync Complete** summary once every environment in that run has finished — the per-environment Sync complete/failed notifications above still fire individually as each one finishes.

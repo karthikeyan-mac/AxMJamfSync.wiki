@@ -6,11 +6,12 @@ Environments are isolated configurations that let you manage multiple ABM/ASM + 
 
 ## The sidebar
 
-The left sidebar lists all your environments. Each row shows:
+The left sidebar lists all your environments in a native, keyboard-navigable list (v2.4 — arrow keys and VoiceOver both work now). Each row shows:
 
 - **Status icon** — sync status (never synced, success, error, running, queued)
 - **Name** — the display name you gave it
-- **Scope badge** — ABM or ASM
+- **Sync recency** — "Synced 2h ago" / "Never synced" (v2.4; previously this line just repeated the ABM/ASM scope badge)
+- **Scope tag** — only shown at all if your environments actually mix ABM and ASM; hidden entirely when they're all one scope (v2.4)
 
 Click any environment to switch to it. The rest of the app (Setup, Sync, Dashboard, Devices, Export) immediately reflects that environment's data.
 
@@ -46,7 +47,7 @@ Each environment starts empty. Its device data is populated on the first sync.
 
 ## Renaming
 
-Right-click an environment row and choose **Rename…**, or hover and click the pencil icon.
+**As of v2.4**, rename is inline — double-click a row's name, or select the row and press **Return**. The name becomes an editable field; press Return again (or click away) to commit, or **Esc** to cancel. Right-click → **Rename…** does the same thing. (Pre-v2.4, this opened a separate popover.)
 
 Duplicate names are resolved automatically with a numeric suffix (e.g. `Acme Corp (2)`).
 
@@ -54,7 +55,7 @@ Duplicate names are resolved automatically with a numeric suffix (e.g. `Acme Cor
 
 ## Deleting
 
-Hover over an environment row and click the **trash icon**, or right-click → **Delete…**
+Hover over an environment row and click the **trash icon**, or right-click → **Delete…**. As of v2.4 the trash icon is hover-only — it's no longer permanently visible next to the active environment.
 
 A confirmation sheet appears listing exactly what will be deleted:
 

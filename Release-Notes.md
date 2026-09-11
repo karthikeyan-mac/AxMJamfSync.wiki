@@ -2,6 +2,78 @@
 
 ---
 
+## v2.4
+**September 2026**
+
+### What's New
+
+**Dashboard Focus Modes**
+- The Dashboard is now three views instead of one, chosen from a menu next to **Run Sync**:
+  - **Default** — today's mixed ABM/ASM + Jamf reconciliation view, unchanged in substance
+  - **Apple** — every card scoped to ABM/ASM-sourced fields only (status, product family, purchase source, MDM assignment, added-to-org history)
+  - **Jamf Pro** — every card scoped to Jamf-sourced fields only (managed status, device type, macOS/mobile OS version, FileVault, check-in freshness)
+- Each focus mode has its own facet filter bar — filtering the Dashboard is a separate lens from the Devices tab's own filters and never touches them
+- Every number on every card drills into the Devices tab pre-filtered to exactly the population it counted, with any active Dashboard facet carried into the drill-down alongside the tapped dimension
+- New chart types built on Swift Charts: donut charts (product family, device type mix, FileVault encryption), horizontal bar charts (purchase source, macOS/mobile OS version — version-aware sorting so "26" doesn't sort before "9"), and a year-over-year bar chart (devices added to org)
+
+**Setup Tab**
+- Credentials now save to Keychain automatically as you type (debounced ~0.6s) or the moment Test Auth succeeds — the **Save to Keychain** checkbox is gone
+- A status line under each credential panel shows **Saved to Keychain · Verified `<relative time>`**, or **Not verified**, or **Not saved yet**
+- The private key status pill now shows a masked Key ID (e.g. `AUTHKEY_X…7L2K`) next to "Loaded from Keychain"/"Loaded from file", so it's clear *which* key is active
+- Jamf Page Size is a segmented control (500 / 1000 / 1500 / 2000) instead of a slider
+
+**Sync Tab**
+- The Last Run Summary tiles are now **Apple Devices · Jamf Devices · Coverage Checked · Jamf Updated · Jamf Failed · Duration**, each with a Mac/Mobile split shown as a subtitle where relevant — replaces the old tile set, one of which silently displayed whichever of three unrelated counters happened to be non-zero
+- The overall-run ETA ("~2h 15m total") is now actually shown, bottom-right of the progress bar
+- The summary and log panes sit in a resizable split view — drag the log pane taller during a long run
+- The log only auto-scrolls to new lines while you're already at the bottom; scroll up to read something and a **Jump to Latest** pill appears instead of yanking you back down
+- A **Clear** button on the log toolbar resets what's displayed (the on-disk log file is untouched)
+- The level filter gained a **Warn+** option (warnings and errors together) alongside All / Info / Error
+- The Sync tab icon shows a small red dot when the last run didn't end in success and you haven't looked at it yet — clears the moment you open the tab
+- A failed-run notification is no longer marked "critical" (which bounces the Dock icon until you focus the app) — a sync failure never risks existing data, so this was overstating the urgency
+
+**Devices Tab**
+- Search now also matches: username, Jamf ID, AppleCare agreement number, MDM server name, order number, and model identifier — not just serial/name/model
+- The device list supports multi-select (⌘-click, ⇧-click, or drag): selecting several devices shows a summary panel with **Copy Serial Numbers** and **Export Selection…**
+- Every device — via right-click on its row, or a button row in the detail panel — offers **Copy Serial**, **Copy Jamf ID**, and **Open in Jamf Pro** (deep-links straight to that device's Jamf inventory record)
+- MDM server assignment moved from a row badge into a subtitle line under the model name; row badges are now just Coverage + Source (+ a "WB Failed" badge when relevant)
+
+**Export Tab**
+- Four new presets: **Expiring in 30 Days**, **Expiring in 31–60 Days**, **Expiring in 61–90 Days**, and **Write-back Failed**
+- Columns can be dragged to reorder, and both the column order and enabled/disabled state now actually persist across app restarts (previously this silently didn't save at all, regardless of version)
+- A **Show in Finder** button appears after a successful export
+- Exported filenames now include the environment name: `AxM-Jamf-Sync_{environment}_{preset}_{date}.csv`
+
+**Environments Sidebar**
+- Environment rows are now a native, keyboard-navigable list (arrow keys, VoiceOver)
+- Each row's second line shows sync recency ("Synced 2h ago") instead of repeating the ABM/ASM scope label; a scope tag only appears at all when your environments actually mix ABM and ASM
+- Rename is inline now — double-click a name, or select a row and press Return; Esc cancels. The delete (trash) icon only appears on hover, no longer permanently visible next to the active environment
+
+**Diagnostics**
+- New **Help → Export Diagnostics…** — builds a zip with app/environment metadata, a per-environment settings summary, and every live and archived log file, for attaching to a bug report. Never includes credentials, API keys, or your Jamf/Apple server hostnames.
+
+### Security & Data Integrity
+
+These landed incrementally before this release but are documented here together for the first time:
+
+- **Token identity scoping** — every cached ABM/ASM and Jamf access token is now bound to a SHA-256 identity (origin + client ID). One environment can no longer load a token cached by another, and a token can't outlive a host or client-ID change within the same environment.
+- **Jamf write-back mapping revalidation** — if you change an environment's Jamf URL or client ID, every cached serial→Jamf-device mapping is held from write-back until re-confirmed against the new host on the next sync. Previously, a changed Jamf connection could patch warranty data onto the wrong physical machine using a mapping built against the old host.
+- **Four-state sync outcomes** — a run now reports Success, Partial, Failed, or Cancelled, instead of always presenting as success even when part of the run actually failed.
+- **Safer environment deletion** — deleting an environment now stops any in-flight sync and cleanly detaches its Core Data store and log file before removing anything from disk, closing a race that could corrupt a store mid-delete.
+- **Crash-safe device fetch resume** — each batch of Apple org devices is durably committed to the local database *before* the resume checkpoint advances, so an interrupted large fetch can't silently skip a page of devices when it resumes.
+- **Safer v1→v2 migration** — the one-time migration now verifies the copied credentials (byte-for-byte) and device count before deleting the v1 originals; a failed migration leaves the original data completely untouched and retries on next launch.
+
+### Bug Fixes
+- Fixed the "device database unavailable" alert re-appearing immediately after clicking "Continue Without Syncing"
+- Fixed the Devices search field matching a different, narrower set of model fields than the debounced background filter used for everything else
+- Fixed the scheduler polling every 30 seconds indefinitely regardless of how far off the next scheduled run actually was
+- Fixed the Sync tab's Last Run Summary occasionally showing a different environment's data (or zeros) immediately after switching environments or relaunching, in a multi-environment setup — it was reading an unnamespaced settings key while every write already used the correct per-environment one
+
+### Upgrade Notes
+No migration required. Existing credentials, cache, and preferences all carry over unchanged. If you had the Setup tab's "Save to Keychain" checkbox unticked for any credential set, save it once after upgrading — it now saves automatically going forward.
+
+---
+
 ## v2.3
 **July 2026**
 

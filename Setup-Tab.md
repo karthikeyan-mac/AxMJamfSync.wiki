@@ -38,26 +38,30 @@ The secret key file Apple generated when you created the API key.
 2. Content is read once and stored in Keychain — the file path is not saved
 3. The file is not needed on disk after saving to Keychain
 
-**Status indicators:**
-- 🔒 **Loaded from Keychain** — ready
-- 📄 **Loaded from file** — loaded this session, not yet saved
+**Status indicators (v2.4):** the pill next to the file picker now also shows a masked version of your Key ID (e.g. `AUTHKEY_X…7L2K`), so it's clear *which* key is currently active if you've ever loaded more than one:
+- 🔒 **Loaded from Keychain · AUTHKEY_X…7L2K** — ready
+- 📄 **Loaded from file · AUTHKEY_X…7L2K** — loaded this session
 - *(no key)* — choose a file before syncing
 
 > Apple only lets you download the `.p8` file once. If lost, delete the key in ABM/ASM and create a new one.
 
 ---
 
-### Save to Keychain
+### Saving credentials (v2.4: automatic)
 
-When ticked, Client ID, Key ID, and private key are encrypted and saved to Keychain for the active environment. Auto-loaded on next launch.
+There's no "Save to Keychain" checkbox anymore — Client ID, Key ID, and private key save to the Keychain automatically, about half a second after you stop typing, and again the moment **Test Auth** succeeds. A status line under the fields tells you what actually happened:
 
-**Clear** — removes all ABM/ASM credentials for this environment from Keychain.
+- **Saved to Keychain · Verified `<relative time>`** — credentials are saved and the last Test Auth succeeded
+- **Saved to Keychain · Not verified** — saved, but Test Auth hasn't been run (or last failed) this session
+- **Not saved yet** — nothing has been typed yet in this environment
+
+**Clear** — removes all ABM/ASM credentials for this environment from Keychain and blanks the fields.
 
 ---
 
 ### Test Auth
 
-Sends a real authentication request to Apple's token endpoint. Green ✓ means ready to sync.
+Sends a real authentication request to Apple's token endpoint. Green ✓ means ready to sync. Also saves your credentials immediately, so you don't need to wait for the debounce before testing.
 
 ---
 
@@ -77,7 +81,9 @@ OAuth2 credentials from **Jamf Pro → Settings → API Roles and Clients**.
 
 ### Page Size
 
-Records per API call (500 / 1000 / 1500 / 2000). Default 1000. Reduce to 500 if you see timeouts in the sync log during Step 2.
+Records per API call — a segmented control (500 / 1000 / 1500 / 2000; a slider pre-v2.4). Default 1000. Reduce to 500 if you see timeouts in the sync log during Step 2.
+
+> Jamf credentials save automatically too, the same way Apple's do — see "Saving credentials" above.
 
 ### API Privileges Required
 

@@ -10,8 +10,12 @@ Type any text in the search bar to filter the table in real time. The search mat
 
 - Serial number
 - Jamf device name
-- Model name (Jamf model or AxM model string)
-- MDM Server
+- Model name and model identifier (Jamf model or AxM model string)
+- Jamf username
+- Jamf ID
+- AppleCare agreement number
+- MDM server name
+- Order number *(all six added in v2.4)*
 
 Search is case-insensitive and matches anywhere in the field (not just from the start).
 
@@ -107,6 +111,19 @@ Click any row to open a detail panel on the right showing all fields for that de
 
 ---
 
+## Multi-select & quick actions (v2.4)
+
+The device list supports macOS's standard multi-select gestures — ⌘-click to add one row, ⇧-click to select a range, or drag across rows. Selecting more than one device swaps the detail pane on the right for a summary panel showing the selection count and two actions:
+
+- **Copy Serial Numbers** — copies every selected serial number to the clipboard, one per line
+- **Export Selection…** — exports just the selected devices as a CSV, using your current column selection from the Export tab
+
+For a single device — selected in the list, or via right-click on any row — three actions are available (row context menu, and as a button row at the top of the detail panel):
+
+- **Copy Serial**
+- **Copy Jamf ID** (only when the device has one)
+- **Open in Jamf Pro** — deep-links straight to that device's inventory record in your Jamf Pro web console (only when the device has a Jamf ID and a Jamf URL is configured)
+
 ## Source badge colours
 
 | Colour | Source |
@@ -115,15 +132,15 @@ Click any row to open a detail panel on the right showing all fields for that de
 | 🔵 Blue | AxM Only |
 | 🟠 Orange | Jamf Only |
 
-## MDM assignment badges
+## MDM assignment
 
-Shown on the right side of each device row for AxM devices:
+**As of v2.4**, MDM assignment moved off the row's badge stack into a small subtitle line under the model name (row badges are now just Coverage + Source, plus a "WB Failed" badge when relevant — four stacked badges was pushing rows too tall):
 
-| Badge | Meaning |
-|-------|---------|
-| **Server name** (purple) | Device is assigned to this MDM server |
-| **Unassigned** (grey) | Device is in AxM but not assigned to any MDM server |
-| *(none)* | Jamf-only device — Apple has no MDM assignment data |
+| Row subtitle | Meaning |
+|--------------|---------|
+| **Server name** | Device is assigned to this MDM server |
+| **MDM: Unassigned** | Device is in AxM but not assigned to any MDM server |
+| *(no subtitle)* | Jamf-only device — Apple has no MDM assignment data |
 
 ---
 

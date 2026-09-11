@@ -184,7 +184,9 @@ Logs rotate at 10 MB, keeping 5 archives. Permissions are `0600` (owner read/wri
 
 ## Reporting issues
 
-[Open an issue](../../issues) and include:
+**As of v2.4**, the fastest way to gather everything above at once: **Help → Export Diagnostics…**. It builds a zip with app/environment metadata, a per-environment settings summary, and every live and archived log file — attach that directly to your issue. It never includes credentials, API keys, or your Jamf/Apple server hostnames, so it's safe to share.
+
+Otherwise, [open an issue](../../issues) and include:
 
 1. macOS version and app version (About AxMJamfSync)
 2. Which step failed and what the Sync tab showed

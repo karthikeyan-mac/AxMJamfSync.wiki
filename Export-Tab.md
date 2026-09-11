@@ -17,15 +17,21 @@ Presets are quick filters that scope the exported data. Each tile shows a live c
 | **Coverage Info Found** | All devices with any coverage result (Active, Inactive, Expired, or Cancelled) |
 | **Coverage Active** | Devices currently In Warranty only |
 | **Out of Warranty** | Devices with Inactive, Expired, or Cancelled coverage |
+| **Expiring in 30 Days** *(v2.4)* | In-warranty devices whose coverage ends within 30 days |
+| **Expiring in 31–60 Days** *(v2.4)* | In-warranty devices whose coverage ends 31–60 days out |
+| **Expiring in 61–90 Days** *(v2.4)* | In-warranty devices whose coverage ends 61–90 days out |
+| **Write-back Failed** *(v2.4)* | Devices whose last Jamf write-back attempt failed |
 | **Current Filter** | Whatever is currently showing in the Devices tab (respects your active search and filter chips) |
 
-Click a preset tile to select it. The count badge updates in real time as the database changes.
+Click a preset tile to select it. The count badge updates in real time as the database changes, and always matches the equivalent Dashboard card's count — both read from the same underlying classification.
 
 ---
 
 ## Column picker
 
-The column picker on the right controls which fields appear in the exported CSV. Tick or untick any column. The picker shows how many columns are currently enabled out of the total available.
+The column picker on the right controls which fields — and, as of v2.4, in what order — appear in the exported CSV. Tick or untick any column, and drag a row (grip icon on the left) to reorder it; the CSV's column order follows the list's order top to bottom. The picker shows how many columns are currently enabled out of the total available.
+
+> **v2.4:** column selection and order now actually persist across app restarts. In earlier versions the save function existed but nothing ever called it, so your column choices silently reset to the defaults every launch — this is now fixed alongside adding reordering.
 
 **Default enabled columns:**
 
@@ -78,7 +84,9 @@ Click **Preview** to open a sheet showing the first 10 rows of the selected pres
 
 ## Exporting
 
-Click **Export CSV** to open a save dialog. The file is named `axm-jamf-devices-YYYY-MM-DD.csv` by default.
+Click **Export CSV** to open a save dialog. As of v2.4 the default filename includes your environment name: `AxM-Jamf-Sync_{environment}_{preset}_{date}.csv` — handy when exporting from several environments back-to-back, since the files no longer all land with the same name.
+
+Once the export finishes, a success banner appears with a **Show in Finder** button (v2.4) that reveals the saved file directly.
 
 The CSV uses standard RFC 4180 formatting:
 - First row is the header with column labels
