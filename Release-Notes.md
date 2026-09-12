@@ -2,6 +2,40 @@
 
 ---
 
+## v2.5
+**September 2026**
+
+### What's New
+
+**New AxM Device Data**
+- Wi-Fi, Bluetooth, and Ethernet MAC addresses, IMEI, MEID, and EID are now structured, queryable fields — previously visible only in the device detail sheet's raw JSON. Available as CSV export columns (off by default; enable them under Export → Columns)
+- Apple's MDM migration fields — capability, status, and deadline — are now fully wired through and power the new dashboard cards below
+
+**Apple (AxM) Dashboard**
+- New **MDM Migration Status** card — Not Requested / Requested / In Progress / Success / Failed, each its own stat tile rather than a donut slice, so a real-but-small count (e.g. 4 of 1,325 devices) never renders as an invisible sliver of the chart
+- A **Deadline Approaching** row (Next 30 / 31–60 / 61–90 Days) appears once any device has an in-progress migration with a live deadline
+- **MDM Migration Capability** now sits alongside **MDM Assignment** in the same row
+- **Coverage Distribution**'s legend rows are tappable now (they drill into the Devices tab, same as every other card) and show a percentage next to each count
+- Last-sync status moved to the bottom of the dashboard, below Coverage Distribution
+
+**Jamf Pro Dashboard**
+- New **MDM Cert Expiring** card (Next 30 / 31–60 / 61–90 Days) — the MDM enrollment certificate expiration date was already being fetched but had no dashboard presence until now
+- New **Hardware** card — Apple Silicon vs. Intel breakdown, plus a RAM (GB) breakdown
+- **macOS and iOS/iPadOS version cards** now show currency at a glance as **Current (N) / N-1 / N-2**, computed from whichever version is actually newest in your fleet — never a hardcoded target, so it can't go stale as Apple ships new versions
+- Layout reorganized for better grouping: Device Type + Check-in Freshness share a row, FileVault Encryption + MDM Cert Expiring share a row, Hardware sits below Device Type; last-sync status moved to the bottom
+
+**Default Dashboard**
+- Coverage Distribution's legend rows are tappable now and show a percentage next to each count
+
+### Reliability
+
+- **Fixed a Core Data migration bug** ("Persistent store migration failed, missing mapping model") that could prevent the app from opening its device database on launch after certain updates. Your data was never at risk — the app safely refuses to open an incompatible store rather than touching it — but this is now fixed at the root: the Core Data model is properly versioned, so every future schema change carries a valid migration path regardless of which exact schema your environment's store is currently on.
+
+### Upgrade Notes
+No action required. Existing credentials, cache, and preferences carry over unchanged; the Core Data schema updates transparently on first launch.
+
+---
+
 ## v2.4
 **September 2026**
 

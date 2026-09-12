@@ -71,6 +71,15 @@ The column picker on the right controls which fields — and, as of v2.4, in wha
 | Jamf Vendor | Vendor as stored in Jamf |
 | Jamf ID | Internal Jamf device integer ID |
 | MDM Server Type | MDM or Apple Configurator |
+| Wi-Fi MAC Address | *(v2.5)* From Apple's org device record |
+| Bluetooth MAC Address | *(v2.5)* From Apple's org device record |
+| Ethernet MAC Address | *(v2.5)* Comma-separated — Apple returns a list |
+| IMEI | *(v2.5)* Comma-separated — Apple returns a list |
+| MEID | *(v2.5)* Comma-separated — Apple returns a list |
+| EID | *(v2.5)* eSIM identifier, from Apple's org device record |
+| MDM Migration Capable | *(v2.5)* True / False — whether Apple allows migrating this device's MDM without erasing it |
+| MDM Migration Status | *(v2.5)* Requested / Started / Success / Failed |
+| MDM Migration Deadline | *(v2.5)* Raw deadline timestamp for an in-progress migration |
 
 Column selections are saved automatically and persist across app restarts.
 

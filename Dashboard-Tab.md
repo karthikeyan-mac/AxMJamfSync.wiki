@@ -2,7 +2,7 @@
 
 The Dashboard gives you an at-a-glance summary of everything in your device database. It updates live as each sync step completes.
 
-*Rewritten for v2.4 — the Dashboard is now three focus modes instead of one. If you're looking for the pre-v2.4 single-dashboard layout, that's what "Default" below describes; it's unchanged in substance.*
+*Rewritten for v2.4 — the Dashboard is now three focus modes instead of one. If you're looking for the pre-v2.4 single-dashboard layout, that's what "Default" below describes; it's unchanged in substance. Updated for v2.5 — new MDM Migration Status, MDM Cert Expiring, Hardware, and OS-currency cards; see below.*
 
 ---
 
@@ -59,7 +59,7 @@ Three non-overlapping windows for devices currently **In Warranty**: **Next 30 D
 
 ### Coverage Distribution
 
-A ring chart with the same four-way split as Apple Warranty Status, plus a legend with exact counts.
+A ring chart with the same four-way split as Apple Warranty Status, plus a legend with exact counts and a percentage of total (v2.5). Each legend row is tappable, same as every other card.
 
 ### Default focus facet bar
 
@@ -87,9 +87,17 @@ A donut chart (Mac / iPad / iPhone / AppleTV / Unknown) with a legend — tap an
 
 A horizontal bar chart (Apple / Reseller / Manually Added / Unknown) — tap any bar.
 
-### MDM Assignment
+### MDM Assignment + MDM Migration Capability (same row, v2.5)
 
-Same Assigned/Unassigned tiles and per-server breakdown as the Default focus's card.
+**MDM Assignment** — same Assigned/Unassigned tiles and per-server breakdown as the Default focus's card.
+
+**MDM Migration Capability** (right side) — a donut of Capable / Not Capable / Unknown, from Apple's `isMdmMigrationCapable` field. "Unknown" dominates until Apple actually populates the field for a given device.
+
+### MDM Migration Status & Deadline (v2.5, full width)
+
+Always shown once there's any AxM data. Five stat tiles — **Not Requested**, **Requested**, **In Progress**, **Success**, **Failed** — rather than a donut: migration data is typically extremely skewed (nearly everything "Not Requested" until migrations actually start), and a donut renders a real-but-small count like "4 of 1,325" as a roughly one-degree sliver that's effectively invisible. Stat tiles give every status equal visual weight regardless of proportion.
+
+A **Deadline Approaching** row (Next 30 / 31–60 / 61–90 Days) appears underneath once at least one device has an in-progress migration (Requested or In Progress) with a deadline set — Apple caps migration deadlines at 90 days out, so these three windows cover the full range. A completed or failed migration has no live deadline and is never counted here.
 
 ### Added to Org History
 
@@ -97,7 +105,11 @@ A year-over-year bar chart of devices by the year they were added to your organi
 
 ### Coverage Distribution
 
-Same ring chart as Default focus, scoped to this focus's population.
+Same ring chart as Default focus, scoped to this focus's population. Legend rows show a percentage and are tappable (v2.5).
+
+### Sync status
+
+Last AxM sync timestamp and this-run fetch count — moved to the bottom of the dashboard in v2.5, below Coverage Distribution.
 
 ### Apple focus facet bar
 
@@ -113,29 +125,37 @@ Scoped to devices that exist in Jamf (`deviceSource != axmOnly`) — a device re
 
 **Total Devices (Jamf)**, **Managed**, **Unmanaged**.
 
+### Device Type + Check-in Freshness (same row, v2.5)
+
+**Device Type** — a donut chart splitting Computers vs. Mobile.
+
+**Check-in Freshness** — a donut chart across all Jamf-having devices: Today / This Week / This Month / Stale (30+ days) / Never.
+
+### Hardware (v2.5)
+
+Computers only, below the Device Type row. Left: Apple Silicon vs. Intel donut, from `processorType`. Right: a RAM (GB) breakdown, sorted numerically.
+
+### macOS Version / Mobile OS Version
+
+Two cards (shown only for the device types actually present). Each now leads with an **OS currency row** (v2.5) — **Current (N) / N-1 / N-2** stat tiles, where N is whichever major version is actually newest in your fleet right now (never a hardcoded target, so it can't go stale as Apple ships new versions). Below that, the existing horizontal bar chart of every version present, sorted numerically so e.g. "26" doesn't sort ahead of "9" the way a plain string sort would. Mac and mobile OS numbers — and their own separate "Current/N-1/N-2," computed independently — are kept apart even though Apple's unified yearly versioning means a macOS and an iOS release can share the same major number; mixing them would be meaningless.
+
 ### Coverage Expiring
 
 Same 0–30/31–60/61–90-day AppleCare expiry windows as the other two focus modes, but restricted to devices Jamf also has a record of (`deviceSource == both`) — an AxM-only device is never counted here since this card describes the Jamf fleet. Only shown when Apple/AxM is configured (there's no AppleCare data to show in a Jamf-only environment).
 
-### Device Type
+### FileVault Encryption + MDM Cert Expiring (same row, v2.5)
 
-A donut chart splitting Computers vs. Mobile.
+**FileVault Encryption** — computers only. A donut chart: Encrypted / Not Encrypted / Unknown. "Encrypted" covers both `ALL_ENCRYPTED` and `BOOT_ENCRYPTED` — the latter is common, not an edge case.
 
-### macOS Version / Mobile OS Version
-
-Two horizontal bar charts (shown only for the device types actually present), sorted numerically so e.g. "26" doesn't sort ahead of "9" the way a plain string sort would. Mac and mobile OS numbers are kept separate even though Apple's unified yearly versioning means a macOS and an iOS release can share the same major number — mixing them would be meaningless.
-
-### FileVault Encryption
-
-Computers only. A donut chart: Encrypted / Not Encrypted / Unknown. "Encrypted" covers both `ALL_ENCRYPTED` and `BOOT_ENCRYPTED` — the latter is common, not an edge case.
-
-### Check-in Freshness
-
-A donut chart across all Jamf-having devices: Today / This Week / This Month / Stale (30+ days) / Never.
+**MDM Cert Expiring** (v2.5) — a donut + legend across Next 30 / 31–60 / 61–90 Days, from the device's MDM enrollment certificate expiration date. A device whose MDM cert expires drops out of Jamf management until re-enrolled, so this is worth watching even though the underlying date has been fetched since earlier versions — it simply had no dashboard presence before v2.5.
 
 ### Coverage Distribution
 
 Same ring chart as the other two focus modes, restricted to `deviceSource == both` — shown only when Apple/AxM is configured, same reasoning as Coverage Expiring above.
+
+### Sync status
+
+Last Jamf sync timestamp and this-run fetch count — moved to the bottom of the dashboard in v2.5, below Coverage Distribution.
 
 ### Jamf focus facet bar
 

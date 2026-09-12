@@ -29,6 +29,16 @@ The app runs a four-step sync: downloads device records from both platforms, mat
 
 Everything runs on your Mac. No cloud relay, no third-party server.
 
+## What's new in v2.5
+
+**Richer dashboards** — new MDM Migration Status, MDM Cert Expiring, and Hardware (Apple Silicon/Intel + RAM) cards; macOS and iOS version cards now show "Current (N) / N-1 / N-2" currency at a glance; Coverage Distribution's legend rows are tappable with percentages, on all three focus modes.
+
+**More AxM device data** — Wi-Fi/Bluetooth/Ethernet MAC address, IMEI, MEID, EID, and the full MDM migration capability/status/deadline set are now structured fields, available as CSV export columns.
+
+**Reliability fix** — a Core Data migration bug that could block the app from opening its device database on launch is fixed at the root; no data was ever at risk, and every future schema change now carries a guaranteed migration path.
+
+See the [Release Notes](Release-Notes) for the full list, and previous versions below.
+
 ## What's new in v2.4
 
 **Dashboard Focus Modes** — the Dashboard is now three views (Default / Apple / Jamf Pro), each with its own facet filters, drill-downs, and new chart types.
