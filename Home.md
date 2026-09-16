@@ -37,6 +37,8 @@ Everything runs on your Mac. No cloud relay, no third-party server.
 
 **Reliability fix** — a Core Data migration bug that could block the app from opening its device database on launch is fixed at the root; no data was ever at risk, and every future schema change now carries a guaranteed migration path.
 
+**Safer diagnostics** — Help → Export Diagnostics… now masks every device serial number in the bundled logs with a consistent `<device N>` placeholder, so a diagnostics zip can be shared for troubleshooting without exposing your device inventory.
+
 See the [Release Notes](Release-Notes) for the full list, and previous versions below.
 
 ## What's new in v2.4

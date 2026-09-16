@@ -184,7 +184,7 @@ Logs rotate at 10 MB, keeping 5 archives. Permissions are `0600` (owner read/wri
 
 ## Reporting issues
 
-**As of v2.4**, the fastest way to gather everything above at once: **Help → Export Diagnostics…**. It builds a zip with app/environment metadata, a per-environment settings summary, and every live and archived log file — attach that directly to your issue. It never includes credentials, API keys, or your Jamf/Apple server hostnames, so it's safe to share.
+**As of v2.4**, the fastest way to gather everything above at once: **Help → Export Diagnostics…**. It builds a zip with app/environment metadata, a per-environment settings summary, and every live and archived log file — attach that directly to your issue. It never includes credentials, API keys, or your Jamf/Apple server hostnames, so it's safe to share. **As of v2.5**, every device serial number in the bundled logs is also replaced with a consistent `<device N>` placeholder, so the zip doesn't reveal your org's device inventory either.
 
 Otherwise, [open an issue](../../issues) and include:
 

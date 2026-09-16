@@ -27,6 +27,9 @@
 **Default Dashboard**
 - Coverage Distribution's legend rows are tappable now and show a percentage next to each count
 
+**Diagnostics**
+- **Help → Export Diagnostics…** now masks every device serial number in the bundled log files, replacing each with a consistent `<device N>` placeholder — the same serial reads as the same placeholder everywhere in the bundle, so a diagnostics zip can be shared for troubleshooting without exposing your org's device inventory
+
 ### Reliability
 
 - **Fixed a Core Data migration bug** ("Persistent store migration failed, missing mapping model") that could prevent the app from opening its device database on launch after certain updates. Your data was never at risk — the app safely refuses to open an incompatible store rather than touching it — but this is now fixed at the root: the Core Data model is properly versioned, so every future schema change carries a valid migration path regardless of which exact schema your environment's store is currently on.
