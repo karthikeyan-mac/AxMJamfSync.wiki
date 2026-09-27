@@ -2,6 +2,8 @@
 
 AxM Jamf Sync can run syncs automatically on a schedule, without you needing to click Run Sync or Sync All. Scheduling is configured once in **Settings (⌘,) → Schedule** and applies to every environment.
 
+> This is the in-app scheduler — it only runs while AxM Jamf Sync is open (or reopens itself via Launch at Login). For syncing on a schedule without the app running at all, see [Command-Line Mode](Command-Line-Mode) instead. Use one or the other, not both — see [that page](Command-Line-Mode#command-line-mode-vs-the-in-app-scheduler) for why.
+
 ---
 
 ## Turning it on

@@ -168,17 +168,19 @@ Reduce **Page Size** to 500. Large pages on a busy Jamf server can exceed the 30
 
 ### Default environment
 ```
-~/Library/Logs/AxMJamfSync/sync.log
+~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/sync.log
 ```
 
 ### Per-environment (v2.0)
 ```
-~/Library/Logs/AxMJamfSync/environments/{uuid}.log
+~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/environments/{uuid}.log
 ```
 
 Open via **Help → Open Sync Log in Console** (active environment) or **Help → Show Sync Log in Finder** (⌘⇧L).
 
 Logs rotate at 10 MB, keeping 5 archives. Permissions are `0600` (owner read/write only).
+
+Every line is tagged `[GUI]` or `[CLI]` depending on which one wrote it — see [Command-Line Mode](Command-Line-Mode) for running syncs from `launchd`/the terminal.
 
 ---
 
