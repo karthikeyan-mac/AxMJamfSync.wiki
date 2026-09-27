@@ -78,7 +78,7 @@ Type the environment name to confirm, then click **Delete Permanently**. This ca
 | Jamf credentials | Keychain, key prefix `env.{uuid}.jamf.*` | Per environment |
 | Device cache | SQLite at `Application Support/AxM Jamf Sync/environments/{uuid}.sqlite` | Per environment |
 | Sync preferences | UserDefaults prefix `env.{uuid}.` | Per environment |
-| Log file | `~/Library/Logs/AxMJamfSync/environments/{uuid}.log` | Per environment |
+| Log file | `~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/environments/{uuid}.log` | Per environment |
 
 ---
 
@@ -101,5 +101,5 @@ After migration completes, the v1 flat Keychain keys are deleted. The Default en
 Each environment writes to its own log file. Use **Help → Open Sync Log in Console** to open the active environment's log. The log directory is:
 
 ```
-~/Library/Logs/AxMJamfSync/environments/
+~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/environments/
 ```

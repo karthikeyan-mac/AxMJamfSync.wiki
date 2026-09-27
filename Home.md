@@ -9,6 +9,7 @@ Welcome to the AxM Jamf Sync wiki.
 - [Setup Tab — Credentials & Settings](Setup-Tab)
 - [Sync Tab — Running & Monitoring](Sync-Tab)
 - [Scheduling (v2.3)](Scheduling)
+- [Command-Line Mode (--silent, v3.0)](Command-Line-Mode)
 - [Dashboard Tab](Dashboard-Tab)
 - [Devices Tab](Devices-Tab)
 - [Export Tab](Export-Tab)
@@ -28,6 +29,18 @@ AxM Jamf Sync bridges two Apple enterprise systems that don't talk to each other
 The app runs a four-step sync: downloads device records from both platforms, matches them by serial number, fetches AppleCare coverage from Apple's API, and writes the warranty data back to Jamf Pro automatically.
 
 Everything runs on your Mac. No cloud relay, no third-party server.
+
+## What's new in v3.0
+
+**Command-line mode** — run a full sync, including writing back to Jamf Pro, with no UI at all: `AxM Jamf Sync --silent`, for `launchd`/cron/scripting. Ships with a ready-to-edit sample LaunchAgent, its own `--help`, and log lines tagged `[GUI]`/`[CLI]` so you can tell which one wrote what. See [Command-Line Mode](Command-Line-Mode).
+
+**Update checker** — the app checks GitHub for newer releases (daily, or on demand from Settings or the app menu) and lets you know in the menu bar. It never downloads or installs anything on its own.
+
+**Reliability fixes** — a background sync no longer fails outright just because Jamf isn't configured (it now simply leaves those devices pending); reopening the app while a command-line sync is running can no longer silently kill that sync; saving new Jamf credentials no longer starts a background sync on its own.
+
+**Sidebar & Setup polish** — an environment shows when a command-line sync is running for it, and blocks renaming, deleting, or editing its credentials until that finishes; every environment's ID is one right-click away to copy.
+
+See the [Release Notes](Release-Notes) for the full list.
 
 ## What's new in v2.5
 

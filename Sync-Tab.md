@@ -117,7 +117,7 @@ The log panel below the progress bar shows every `INFO`, `WARN`, and `ERROR` eve
 
 **Log toolbar buttons:**
 - **Copy All** — copies the entire session log to the clipboard
-- **Open in Console** — opens `~/Library/Logs/AxMJamfSync/sync.log` in macOS Console.app
+- **Open in Console** — opens `~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/sync.log` in macOS Console.app
 - **Clear** (v2.4) — clears what's displayed in this panel only; the log file on disk and its rotation history are untouched
 
 ### Log levels
@@ -133,7 +133,7 @@ The level filter (All / Info / Warn+ / Error) gained **Warn+** in v2.4 — shows
 
 ### Log file
 
-Logs are written to `~/Library/Logs/AxMJamfSync/sync.log` with `0600` permissions (owner read/write only). The file rotates automatically at 10 MB, keeping the last 5 archived copies (`sync.1.log` … `sync.5.log`).
+Logs are written to `~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/sync.log` with `0600` permissions (owner read/write only). The file rotates automatically at 10 MB, keeping the last 5 archived copies (`sync.1.log` … `sync.5.log`).
 
 To open the log directory in Finder: **Help → Show Sync Log in Finder** or press **⌘⇧L**.
 

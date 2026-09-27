@@ -197,7 +197,7 @@ Full guides: [Project Wiki](https://github.com/karthikeyan-mac/AxMJamfSync/wiki)
 - All credentials stored in the **macOS Keychain** (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`), namespaced per environment
 - TLS certificate validation enforced on every connection
 - JWT client assertions use ES256 with a 10-minute lifetime
-- Log files written to `~/Library/Logs/AxMJamfSync/` with `0600` permissions
+- Log files written to `~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/` with `0600` permissions
 - Fully **App Sandboxed**
 
 ---
@@ -226,7 +226,7 @@ Full guides: [Project Wiki](https://github.com/karthikeyan-mac/AxMJamfSync/wiki)
 | In Both count is 0 | Run a full sync (Step 1 + Step 2) so devices can be matched by serial |
 | App won't open (Gatekeeper) | Right-click → Open on first launch, or download the signed release |
 
-Full log: **Help → Open Sync Log in Console** or `~/Library/Logs/AxMJamfSync/`
+Full log: **Help → Open Sync Log in Console** or `~/Library/Containers/com.karthikmac.axmjamfsync/Data/Library/Logs/AxMJamfSync/`
 
 ---
 
