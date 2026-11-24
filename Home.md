@@ -30,6 +30,20 @@ The app runs a four-step sync: downloads device records from both platforms, mat
 
 Everything runs on your Mac. No cloud relay, no third-party server.
 
+## What's new in v3.2
+
+**Quick-Sync New Devices** — while the device cache is still valid, each sync asks Apple only for devices added since the last check, then fetches their coverage, refreshes Jamf so they can be matched, and writes their warranty back in the same run. The full download on cache expiry stays the source of truth for status changes such as releases. On by default.
+
+**Activation Lock status** — an optional step that checks each device's Activation Lock state (MDM Locked, User Locked, Not Locked) from Apple, with a new Apple-dashboard card, a filter, and a line in device details. Off by default; display-only.
+
+See the [Release Notes](Release-Notes) for the full list.
+
+## What's new in v3.1
+
+**Devices deleted from Jamf** are now cleaned up after a complete Jamf fetch instead of failing with HTTP 404 on every sync, and the CSV export gains a **Coverage Type** column.
+
+See the [Release Notes](Release-Notes) for the full list.
+
 ## What's new in v3.0
 
 **Command-line mode** — run a full sync, including writing back to Jamf Pro, with no UI at all: `AxM Jamf Sync --silent`, for `launchd`/cron/scripting. Ships with a ready-to-edit sample LaunchAgent, its own `--help`, and log lines tagged `[GUI]`/`[CLI]` so you can tell which one wrote what. See [Command-Line Mode](Command-Line-Mode).

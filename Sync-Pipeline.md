@@ -10,7 +10,12 @@ Downloads the complete device list from your ABM or ASM organisation via `/v1/or
 
 **Captured per device:** serial number, AxM device UUID, device status (ACTIVE/RELEASED), purchase source type and ID, order number, order date, product family, model string.
 
-**Cache:** controlled by **Device Cache (days)**. Skip if fresh, unless Force Refresh Devices is on.
+**Cache:** controlled by **Device Cache (days)**. When the cache has expired (or Force Refresh Devices is on) the full list is downloaded. While it's fresh:
+
+- With **Quick-Sync New Devices** on (default, v3.2), Step 1 runs a *quick sync*: `/v1/orgDevices?filter[addedToOrgDateTime][GTE]=<last check − 1 day>`. Only devices not already known from Apple are saved; the rest of the response is ignored. If any are completely new to the cache, Step 2 refreshes Jamf in the same run even if the Jamf cache is fresh. A quick sync never resets the Device Cache timer and never uses the resume cursor
+- With it off, Step 1 is skipped
+
+Apple has no filter for release date or status change (`filter[status]` means MDM assignment, ASSIGNED/UNASSIGNED), so released devices only update at the next full download.
 
 **Authentication:** ES256 JWT client assertion (10-min lifetime). OAuth access token (1-hour TTL) cached in Keychain per environment.
 
@@ -32,7 +37,7 @@ GET {baseURL}/v1/mdmServers/{id}/relationships/devices
 
 **Concurrency:** all server device lists are fetched in parallel using a task group.
 
-**Gate:** only runs when Step 1 fetched live data (`rawABM` non-empty). If the device cache is fresh, Step 1b is skipped and existing MDM assignment data in CoreData is preserved unchanged. Force Refresh Devices triggers both Step 1 and Step 1b together.
+**Gate:** only runs when Step 1 fetched live data (`rawABM` non-empty). A quick sync that finds new devices counts. If the device cache is fresh, Step 1b is skipped and existing MDM assignment data in CoreData is preserved unchanged. Force Refresh Devices triggers both Step 1 and Step 1b together.
 
 **Result:** each device in the merged database is stamped with its MDM server name (or left as Unassigned if it does not appear in any server's device list).
 
@@ -79,6 +84,23 @@ When a device has multiple coverage records, the record with the latest end date
 **Which devices are checked:** Only devices with a valid AxM Device UUID. With **Do Not Refetch** on, already-checked devices are skipped. With a **Coverage Fetch Limit**, a maximum of N devices are checked per run; the next run resumes from where the last stopped.
 
 **Scope:** respects the Sync Device Types setting — Mac Only or Mobile Only runs skip the other device type entirely.
+
+---
+
+## Step 3b — Activation Lock (optional, v3.2)
+
+Runs only when **Fetch Activation Lock Status** is on. For each eligible device:
+```
+GET {baseURL}/v1/orgDevices/{deviceId}/activationLockStatus
+```
+
+**Captured:** `isLocked` and `lockType`, stored as MDM Locked / User Locked / Not Locked. HTTP 404 (Apple has no status for the device) is stored as Unknown.
+
+**Which devices are checked:** devices never checked first, then devices whose result is older than **Activation Lock Cache (days)**, capped by **Activation Lock Fetch Limit**. Force Refresh Activation Lock checks every device.
+
+**Concurrency:** one request at a time with a 500 ms pause, because Apple resets connections under overlapping requests on this endpoint.
+
+**Skipped** while an interrupted Apple device download still has pages left. Display-only: nothing is written to Jamf.
 
 ---
 

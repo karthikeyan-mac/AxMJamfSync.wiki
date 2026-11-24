@@ -105,6 +105,7 @@ Click any row to open a detail panel on the right showing all fields for that de
 
 - **Apple Manager** — all fields from ABM/ASM including device class, purchase source, fetched timestamp
 - **AppleCare Coverage** — status, end date, agreement number, coverage fetched timestamp, raw JSON toggle
+- **Activation Lock** (v3.2) — MDM Locked / User Locked / Not Locked / Unknown, shown in the device header next to coverage once the device has been checked
 - **MDM Assignment** — MDM server name, server type (MDM or Apple Configurator), and server ID. Unassigned devices show an explanatory message. Only shown for AxM devices
 - **Jamf Pro** — all Jamf fields including OS version, FileVault status, MAC address, last contact, last enrolled, existing warranty fields
 - **Jamf Update** — write-back status, push timestamp, any error note

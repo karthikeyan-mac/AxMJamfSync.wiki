@@ -118,6 +118,17 @@ Cached data for unselected types is kept but not refreshed until included again.
 
 How long the downloaded device list stays valid. Default 1 day. Set to `0` to always re-fetch. Overridden by Force Refresh Devices.
 
+This is also the interval between **full** device downloads. A full download is the only thing that picks up released devices and other status changes.
+
+### Quick-Sync New Devices (v3.2)
+
+**On** by default. While the device cache is still valid, each sync asks Apple only for devices added since the last check (with a one-day overlap) instead of skipping Apple entirely.
+
+- New devices are saved, get their MDM server assignment, and have their coverage fetched in the same sync
+- If a new device isn't in the cache at all yet, the Jamf inventory is refreshed in that run too, so it can be matched and written back immediately
+- Released devices and other status changes are **not** picked up by a quick sync. They appear at the next full download, when the Device Cache expires
+- Greyed out when Device Cache is `0` or Force Refresh Devices is on, because every sync is already a full download
+
 ### Coverage Cache (days)
 
 How long coverage results stay valid. Default 7 days. Set to `0` to always re-check. Overridden by Do Not Refetch or Force Refresh Coverage.
@@ -137,6 +148,20 @@ Caps coverage API calls per run. `0` = no limit. Next run resumes from where the
 ### Do Not Refetch Cached Warranty
 
 When **on** (recommended), devices that already have any coverage result are skipped. Only `.notFetched` devices are checked. Dramatically reduces Apple API calls on repeat syncs.
+
+### Fetch Activation Lock Status (v3.2)
+
+**Off** by default. When on, each sync checks Activation Lock for devices from Apple after the coverage step. The result is shown on the Apple dashboard and in device details, and is never written to Jamf.
+
+It costs one Apple API call per device, made one at a time, so a first pass over a large fleet can take hours. Use the fetch limit to spread it across runs.
+
+| Setting | What it does |
+|---------|--------------|
+| **Activation Lock Cache (days)** | How long a device's result stays valid before it's checked again |
+| **Activation Lock Fetch Limit** | Maximum devices checked per sync. `0` = all. The next run continues with the devices not yet checked |
+| **Force Refresh Activation Lock** | Re-checks every device on the next sync, then turns itself off |
+
+Follows **Sync Device Types**, and skips while an interrupted Apple device download still has pages left.
 
 ---
 

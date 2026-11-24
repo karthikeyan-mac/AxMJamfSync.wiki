@@ -107,13 +107,17 @@ A year-over-year bar chart of devices by the year they were added to your organi
 
 Same ring chart as Default focus, scoped to this focus's population. Legend rows show a percentage and are tappable (v2.5).
 
+### Activation Lock (v3.2)
+
+A donut of **MDM Locked / User Locked / Not Locked / Unknown**, shown once any device has been checked (requires **Fetch Activation Lock Status** in Setup). Devices never checked are left out. Each legend row drills into the Devices tab.
+
 ### Sync status
 
 Last AxM sync timestamp and this-run fetch count — moved to the bottom of the dashboard in v2.5, below Coverage Distribution.
 
 ### Apple focus facet bar
 
-Segmented controls for **Status** (All / Active / Released) and **MDM** (All / Assigned / Unassigned), plus chip menus for **Product Family** and **Purchase Source**.
+Segmented controls for **Status** (All / Active / Released) and **MDM** (All / Assigned / Unassigned), plus chip menus for **Product Family**, **Purchase Source** and, from v3.2, **Activation Lock** (All / MDM Locked / User Locked / Not Locked / Unknown / Not Fetched).
 
 ---
 
@@ -173,7 +177,7 @@ A summary row showing the results of the most recent sync run (persists across r
 
 At the bottom of each breakdown section:
 
-- **Last AxM sync** — when Step 1 last ran successfully
+- **Last AxM sync** — when Step 1 last completed a **full** download. A quick sync (v3.2) doesn't change it
 - **Last Jamf sync** — when Step 2 last ran successfully
 - **Last coverage sync** — when Step 3 last ran and checked all eligible devices
 

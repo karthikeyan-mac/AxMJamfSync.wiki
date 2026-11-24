@@ -1,6 +1,38 @@
 # Release Notes — AxM Jamf Sync
 
+---
+
+## v3.2
+**November 2026**
+
+### What's New
+
+**Quick-Sync New Devices**
+- While the device cache is still valid, a sync no longer just skips Apple. It asks ABM/ASM only for devices added since the last check, using Apple's new device-list date filter. On a typical day that's a single small request that returns nothing new
+- New devices are saved straight away, get their MDM server assignment, and have their AppleCare coverage fetched in the same sync
+- If a new device isn't in the cache at all yet, the sync also refreshes the Jamf inventory in that run, so the device can be matched and its warranty written back to Jamf immediately instead of waiting for the Jamf cache to expire
+- The full device download still runs when the **Device Cache** expires and stays the source of truth for status. Apple offers no filter for released devices, so releases and other status changes appear at the next full download, not in a quick sync
+- On by default. Turn it off under **Setup → Sync Options → Quick-Sync New Devices**. It has no effect when Device Cache is 0 or Force Refresh Devices is on, because every sync is already a full download then
+- If Apple rejects the quick check (for example a tenant not yet on the newer API), the sync logs a warning and carries on as before
+
+**Activation Lock Status**
+- New optional step that checks each device's Activation Lock state from Apple: **MDM Locked**, **User Locked**, **Not Locked**, or **Unknown** (Apple has no status for the device)
+- Off by default, because it costs one Apple API call per device. Turn it on under **Setup → Fetch Activation Lock Status**, with its own cache days, per-run fetch limit, and one-time Force Refresh. On a large fleet, start with a fetch limit and let it work through the fleet over several runs
+- Runs after coverage, follows **Sync Device Types**, and works in scheduled and command-line (`--silent`) syncs
+- Display-only: nothing is written to Jamf
+- New **Activation Lock** card on the Apple dashboard, with drill-down to the Devices tab, plus an Activation Lock filter in the Apple facet bar
+- The device detail panel shows each device's Activation Lock state
+
+### Improvements
+- The live log window stays responsive during long, verbose syncs. It now draws only the newest 400 lines (search and counts still cover the full buffer) and no longer redraws on every scroll position change
+
+### Upgrade Notes
+No action required. Existing credentials, cache and preferences carry over. On first launch the app upgrades its device database once to add the Activation Lock fields; your devices, coverage data and Jamf links are kept. Quick-Sync New Devices is on by default and Activation Lock is off by default.
+
+---
+
 ## v3.1
+**October 2026**
 
 v3.1 fixes repeated HTTP 404 write-back failures for devices that have been deleted from Jamf, and adds a Coverage Type column to the CSV export.
 
